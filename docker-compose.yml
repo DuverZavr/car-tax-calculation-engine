@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cartax-db
+    environment:
+      POSTGRES_DB: cartax
+      POSTGRES_USER: cartax
+      POSTGRES_PASSWORD: cartax
+    ports:
+      - "5432:5432"
+    volumes:
+      - cartax-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cartax -d cartax"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cartax-pg-data:
